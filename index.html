@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>三周年海边小木屋</title>
+    <link rel="stylesheet" href="./cabin.css?v=button-sound-1" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <section id="terminal" class="terminal-screen">
+        <div class="terminal-window">
+          <div class="terminal-topbar"><span></span><span></span><span></span></div>
+          <div id="terminalLines" class="terminal-lines"></div>
+          <button id="skipIntro" class="ghost-button" type="button">跳过</button>
+        </div>
+      </section>
+
+      <section id="sceneScreen" class="scene-screen is-hidden">
+        <canvas id="anniversaryScene"></canvas>
+        <div class="hud">
+          <p>Our 3rd Anniversary</p>
+          <h1>恋爱3年の大冒险❤️‍🔥</h1>
+          <span>别笑 你也过不了第2关☺️</span>
+        </div>
+        <div class="controls">
+          <button id="resetCamera" type="button">重置视角</button>
+          <button id="toggleLights" type="button">壁灯</button>
+          <button id="toggleBgm" type="button" aria-pressed="false">BGM</button>
+        </div>
+        <button id="eggProgress" class="egg-progress" type="button" disabled>
+          <span id="eggProgressLabel">找全彩蛋，查收惊喜🐣</span>
+          <span class="egg-progress-track"><span id="eggProgressFill"></span></span>
+          <span id="eggProgressPercent">0%</span>
+        </button>
+        <div id="memoryModal" class="memory-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="memoryModalTitle">
+          <div class="memory-card">
+            <img id="memoryModalShot" class="modal-snapshot" alt="" />
+            <h2 id="memoryModalTitle">Reminder</h2>
+            <p id="memoryModalContent"></p>
+            <button id="memoryModalClose" type="button">好的</button>
+          </div>
+        </div>
+        <div id="passwordModal" class="memory-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+          <div class="memory-card password-card">
+            <img id="passwordModalShot" class="modal-snapshot" alt="" />
+            <h2 id="passwordModalTitle">请输入密码</h2>
+            <p>请问窗外是哪里？（提示：你们第一次旅行的地方）</p>
+            <input id="passwordInput" type="text" autocomplete="off" />
+            <p id="passwordError" class="password-error" aria-live="polite"></p>
+            <button id="passwordConfirm" type="button">确认</button>
+          </div>
+        </div>
+        <div id="beautyQuizModal" class="memory-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="beautyQuizTitle">
+          <div class="memory-card password-card">
+            <img id="beautyQuizShot" class="modal-snapshot" alt="" />
+            <h2 id="beautyQuizTitle">考考你</h2>
+            <p>谁是世界上最美丽的女人？</p>
+            <input id="beautyQuizInput" type="text" autocomplete="off" />
+            <p id="beautyQuizError" class="password-error" aria-live="polite"></p>
+            <button id="beautyQuizConfirm" type="button">确认</button>
+          </div>
+        </div>
+        <div id="letterModal" class="memory-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
+          <div class="memory-card letter-card">
+            <img id="letterModalShot" class="modal-snapshot" alt="" />
+            <h2 id="letterModalTitle">给杨总的一封信</h2>
+            <div class="letter-content">
+              <p>杨总:</p>
+              <p>恋爱3周年快乐！<br />时间过得好快啊，怎么感觉一起去厦门还在昨天！</p>
+              <p>这3年我们一起去过20多个城市！（原谅P人一定会数漏）<br />沈阳、重庆、长沙、西安、大同、太原、郑州、安阳、泉州、厦门、莆田、昆明、腾冲、普吉岛、塔斯马尼亚、墨尔本、悉尼，当然还有北京、天津、石家庄，还有接下来的济州岛。</p>
+              <p>这3年我们领了证，办了婚礼，买了房，一起又拿了2个国家级证书，这么看我们也真的很厉害，在变成成熟的大人的路上猛踩油门，但也被不安和焦虑打倒，夸夸我们！</p>
+              <p>虽然工作忙起来就没有写信了，你也吐槽我不如之前会提供情绪价值，但这种美丽老婆努力工作的感觉也是不错的吧！当然，帅气老公每天给我做饭的感觉也很不错，在一起之前我可没想过结婚还能图到这个。</p>
+              <p>大吵大闹也不是没有过，但我能感觉到你的变化：脾气比3年前好了很多，给台阶、下台阶也越来越快了！不过还是要小小提个要求，以后能不能再主动一点、再快一点来哄哄我？</p>
+              <p>啊，转眼间我也30岁了，怎么觉得我们还是像小学同桌一样打打闹闹呢，可能一段好的感情，就是会让人有安心做小孩的感觉吧。</p>
+              <p>接下来的日子还是很值得期待的，祝我们能解锁更多新鲜的人生体验，保持好奇心，一起构建我们的小家！</p>
+              <p>Best<br />小史</p>
+            </div>
+            <button id="letterClose" type="button">好的</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <audio id="seaBgm" src="./assets/audio/sea-bgm.mp3" preload="auto" loop></audio>
+    <audio id="buttonClickSound" src="./assets/audio/click.mp3" preload="auto"></audio>
+    <script type="module" src="./cabin.js?v=button-sound-1"></script>
+  </body>
+</html>
